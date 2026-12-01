@@ -30,4 +30,16 @@ public class Entrenador {
     @OneToMany(mappedBy = "entrenador")
     @Builder.Default
     private List<Pokemon> pokemon = new ArrayList<>();
+
+    //-------------- MÉTODOS HELPER ------------------
+    // En Entrenador
+    public void addPokemon(Pokemon pokemon) {
+        pokemon.setEntrenador(this);    // lado propietario: esto es lo que se guarda
+        this.pokemon.add(pokemon);      // lado inverso: para que Java esté sincronizado
+    }
+
+    public void removePokemon(Pokemon pokemon) {
+        this.pokemon.remove(pokemon);
+        pokemon.setEntrenador(null);
+    }
 }
