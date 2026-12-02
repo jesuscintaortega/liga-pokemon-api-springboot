@@ -1,0 +1,11 @@
+### Listar entrenadores
+GET http://localhost:8080/api/v1/entrenadores
+
+### Listar Pokémon
+GET http://localhost:8080/api/v1/pokemon
+
+### Consultar un Pokémon
+GET http://localhost:8080/api/v1/pokemon/1
+
+### Pokémon que no existe
+GET http://localhost:8080/api/v1/pokemon/999
