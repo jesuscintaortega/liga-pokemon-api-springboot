@@ -15,6 +15,7 @@ import java.util.List;
 public class PokemonService {
 
     private final PokemonRepository pokemonRepository;
+    private final EntrenadorRepository entrenadorRepository;
 
     public List<Pokemon> listar() {
         return pokemonRepository.findAll();
@@ -23,5 +24,16 @@ public class PokemonService {
     public Pokemon buscarPorId(Long id) {
         return pokemonRepository.findById(id)
                 .orElseThrow(() -> new RecursoNoEncontradoException("No existe el Pokémon con id " + id));
+    }
+
+    public List<Pokemon> buscarPorEntrenadorId(Long entrenadorId) {
+        //REGLAS DE NEGOCIO Y VALIDACIONES
+        // 1. Comprobar que el id del entrenador existe
+        if(!entrenadorRepository.existsById(entrenadorId)){
+            throw new RecursoNoEncontradoException("No existe el Entrenador con id " + entrenadorId);
+        }
+
+        // 2. Obtener del repositorio los datos (lista de pokemon por id de entrenador)
+        return pokemonRepository.findByEntrenadorId(entrenadorId);
     }
 }
