@@ -1,16 +1,20 @@
 package es.daw.ligapokemonapi.controller;
 
+import es.daw.ligapokemonapi.dto.PokemonRequest;
 import es.daw.ligapokemonapi.dto.PokemonResponse;
+import es.daw.ligapokemonapi.entity.Entrenador;
 import es.daw.ligapokemonapi.entity.Pokemon;
+import es.daw.ligapokemonapi.exception.RecursoNoEncontradoException;
 import es.daw.ligapokemonapi.mapper.PokemonMapper;
 import es.daw.ligapokemonapi.service.PokemonService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
+import java.net.URI;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -35,4 +39,20 @@ public class PokemonRestController {
     public ResponseEntity<PokemonResponse> buscar(@PathVariable("id") Long id) {
         return ResponseEntity.ok(pokemonMapper.toDto(pokemonService.buscarPorId(id)));
     }
+
+    @PostMapping
+    public ResponseEntity<PokemonResponse> capturar(@Valid @RequestBody PokemonRequest request) {
+        Pokemon pokemon = pokemonMapper.toEntity(request);
+        Pokemon capturado = pokemonService.capturar(pokemon, request.entrenadorId());
+
+        URI uri = ServletUriComponentsBuilder.fromCurrentRequest()   // http://localhost:8080/api/v1/pokemon
+                .path("/{id}")                                       // .../pokemon/{id}
+                .buildAndExpand(capturado.getId())                   // .../pokemon/8
+                .toUri();
+
+        // http status 201
+        // cabecera location con uri ejecutada (endpoint)
+        return ResponseEntity.created(uri).body(pokemonMapper.toDto(capturado));
+    }
+
 }
