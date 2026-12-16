@@ -1,6 +1,9 @@
 package es.daw.ligapokemonapi.service;
 
+import es.daw.ligapokemonapi.dto.EntrenadorRequest;
+import es.daw.ligapokemonapi.dto.PokemonUpdateRequest;
 import es.daw.ligapokemonapi.entity.Entrenador;
+import es.daw.ligapokemonapi.entity.Pokemon;
 import es.daw.ligapokemonapi.exception.RecursoNoEncontradoException;
 import es.daw.ligapokemonapi.repository.EntrenadorRepository;
 import lombok.RequiredArgsConstructor;
@@ -33,4 +36,6 @@ public class EntrenadorService {
         return entrenadorRepository.findById(id)
                 .orElseThrow(() -> new RecursoNoEncontradoException("No existe el Entrenador con el id: " + id));
     }
+
+
 }
