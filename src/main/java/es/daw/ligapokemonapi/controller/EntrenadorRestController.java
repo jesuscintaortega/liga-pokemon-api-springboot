@@ -91,4 +91,20 @@ public class EntrenadorRestController {
     //Sin Location
     //return ResponseEntity.status(HttpStatus.CREATED).body(entrenadorMapper.toDto(creado));
 }
+
+@PutMapping("/id")
+    public ResponseEntity<EntrenadorResponse> update(@PathVariable ("id") Long id,@Valid  @RequestBody EntrenadorRequest entrenadorRequest) {
+        //Entrenador entrenador = entrenadorMapper.toEntity(entrenadorRequest);
+        Entrenador actualizado=entrenadorService.actualizar(id, entrenadorRequest);
+
+        return ResponseEntity.ok(entrenadorMapper.toDto(actualizado));
+
+}
+
+    //DELETE
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> borrar(@PathVariable("id") Long id) {
+        entrenadorService.eliminar(id);
+        return ResponseEntity.noContent().build();
+    }
 }

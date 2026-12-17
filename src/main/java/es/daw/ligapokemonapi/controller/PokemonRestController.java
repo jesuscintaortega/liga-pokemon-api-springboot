@@ -56,6 +56,7 @@ public class PokemonRestController {
         return ResponseEntity.status(HttpStatus.CREATED).body(pokemonMapper.toDto(capturado));
     }
 
+    //UPDATE
     @PutMapping("/{id}")
     public ResponseEntity<PokemonResponse> entrenar(@PathVariable Long id, @Valid @RequestBody PokemonUpdateRequest request) {
         //Pokemon entrenado = pokemonService.entrenar(id, request.apodo(), request.nivel());
@@ -65,8 +66,10 @@ public class PokemonRestController {
         return ResponseEntity.ok(pokemonMapper.toDto(entrenado));
     }
 
+
+    //DELETE
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> liberar(@PathVariable Long id) {
+    public ResponseEntity<Void> eliminar(@PathVariable Long id) {
         pokemonService.liberar(id);
         return ResponseEntity.noContent().build();
     }

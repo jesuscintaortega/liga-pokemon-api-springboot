@@ -27,7 +27,8 @@ public class Entrenador {
     @Column(nullable = false, length = 50)
     private String ciudad;
 
-    @OneToMany(mappedBy = "entrenador")
+    //cascade=CascadeType.REMOVE
+    @OneToMany(fetch=FetchType.LAZY, mappedBy = "entrenador")
     @Builder.Default
     private List<Pokemon> pokemon = new ArrayList<>();
 
