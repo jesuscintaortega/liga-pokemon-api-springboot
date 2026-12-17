@@ -18,8 +18,4 @@ public record PokemonRequest(
 
         @NotNull(message = "El entrenador es obligatorio")
         Long entrenadorId) {
-
-
-    //metodo auxiliar ej-> obtenerNombreCompleto
-
 }

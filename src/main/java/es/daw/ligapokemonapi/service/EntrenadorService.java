@@ -1,16 +1,12 @@
 package es.daw.ligapokemonapi.service;
 
-import es.daw.ligapokemonapi.dto.EntrenadorRequest;
-import es.daw.ligapokemonapi.dto.PokemonUpdateRequest;
 import es.daw.ligapokemonapi.entity.Entrenador;
-import es.daw.ligapokemonapi.entity.Pokemon;
 import es.daw.ligapokemonapi.exception.RecursoNoEncontradoException;
 import es.daw.ligapokemonapi.repository.EntrenadorRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
@@ -37,5 +33,12 @@ public class EntrenadorService {
                 .orElseThrow(() -> new RecursoNoEncontradoException("No existe el Entrenador con el id: " + id));
     }
 
+    // -----------RETOS
+    public Entrenador crear(Entrenador entrenador) {
+        //No tiene campos a calcular
+        //No hay reglas de negocio
+        return entrenadorRepository.save(entrenador);
+
+    }
 
 }

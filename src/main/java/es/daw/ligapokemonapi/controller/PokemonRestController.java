@@ -1,11 +1,8 @@
 package es.daw.ligapokemonapi.controller;
 
-import es.daw.ligapokemonapi.dto.PokemonRequest;
 import es.daw.ligapokemonapi.dto.PokemonResponse;
 import es.daw.ligapokemonapi.dto.PokemonUpdateRequest;
-import es.daw.ligapokemonapi.entity.Entrenador;
 import es.daw.ligapokemonapi.entity.Pokemon;
-import es.daw.ligapokemonapi.exception.RecursoNoEncontradoException;
 import es.daw.ligapokemonapi.mapper.PokemonMapper;
 import es.daw.ligapokemonapi.service.PokemonService;
 import jakarta.validation.Valid;
@@ -16,7 +13,6 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import java.net.URI;
-import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -43,7 +39,7 @@ public class PokemonRestController {
     }
 
     @PostMapping
-    public ResponseEntity<PokemonResponse> capturar(@Valid @RequestBody PokemonRequest request) {
+    public ResponseEntity<PokemonResponse> capturar(@Valid @RequestBody PokemonResponse.PokemonRequest request) {
         Pokemon pokemon = pokemonMapper.toEntity(request);
         Pokemon capturado = pokemonService.capturar(pokemon, request.entrenadorId());
 

@@ -2,7 +2,6 @@ package es.daw.ligapokemonapi.controller;
 
 import es.daw.ligapokemonapi.dto.EntrenadorRequest;
 import es.daw.ligapokemonapi.dto.EntrenadorResponse;
-import es.daw.ligapokemonapi.dto.PokemonRequest;
 import es.daw.ligapokemonapi.dto.PokemonResponse;
 import es.daw.ligapokemonapi.entity.Entrenador;
 import es.daw.ligapokemonapi.entity.Pokemon;
@@ -12,9 +11,12 @@ import es.daw.ligapokemonapi.service.EntrenadorService;
 import es.daw.ligapokemonapi.service.PokemonService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
+import java.net.URI;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -71,6 +73,22 @@ public class EntrenadorRestController {
         return ResponseEntity.ok(pokemonResponse);
     }
 
+@PostMapping
+    public ResponseEntity<EntrenadorResponse> create(@Valid@RequestBody EntrenadorRequest entrenadorRequest) {
+    Entrenador entrenador= entrenadorMapper.toEntity(entrenadorRequest);
 
+    Entrenador creado = entrenadorService.crear(entrenador);
 
+    URI uri = ServletUriComponentsBuilder.fromCurrentRequest()   // http://localhost:8080/api/v1/pokemon
+            .path("/{id}")                                       // .../pokemon/{id}
+            .buildAndExpand(creado.getId())                   // .../pokemon/8
+            .toUri();
+
+    // http status 201
+    // cabecera location con uri ejecutada (endpoint)
+    return ResponseEntity.created(uri).body(entrenadorMapper.toDto(creado));
+
+    //Sin Location
+    //return ResponseEntity.status(HttpStatus.CREATED).body(entrenadorMapper.toDto(creado));
+}
 }

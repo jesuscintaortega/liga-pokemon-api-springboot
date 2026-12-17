@@ -1,5 +1,6 @@
 package es.daw.ligapokemonapi.mapper;
 
+import es.daw.ligapokemonapi.dto.EntrenadorRequest;
 import es.daw.ligapokemonapi.dto.EntrenadorResponse;
 import es.daw.ligapokemonapi.entity.Entrenador;
 import org.springframework.stereotype.Component;
@@ -14,4 +15,11 @@ public class EntrenadorMapper {
                    entrenador.getPokemon().size()
        );
    }
+   public Entrenador toEntity(EntrenadorRequest entrenadorRequest){
+       return Entrenador.builder()
+               .nombre(entrenadorRequest.nombre().trim())
+               .ciudad(entrenadorRequest.ciudad().trim())
+               .build();
+   }
+
 }

@@ -1,6 +1,5 @@
 package es.daw.ligapokemonapi.mapper;
 
-import es.daw.ligapokemonapi.dto.PokemonRequest;
 import es.daw.ligapokemonapi.dto.PokemonResponse;
 import es.daw.ligapokemonapi.entity.Pokemon;
 import org.springframework.stereotype.Component;
@@ -18,7 +17,7 @@ public class PokemonMapper {
         );
     }
 
-    public Pokemon toEntity(PokemonRequest request) {
+    public Pokemon toEntity(PokemonResponse.PokemonRequest request) {
         return Pokemon.builder()
                 .especie(request.especie().trim().toLowerCase())
                 .apodo(request.apodo())
